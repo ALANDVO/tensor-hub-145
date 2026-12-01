@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.4.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.3.1 — work-in-progress checkpoint
+
+### Fixed
+- `demo_logreg.py` crashed on startup with
+  `'LogisticRegression' object has no attribute 'bias'`; `__repr__` now reports
+  the intercept from `weights[-1]`.
+- Demo output printed a literal `\n` instead of a newline in three places.
+
+### Changed
+- `demo_logreg_test.py` replaced placeholder existence checks with behavioral
+  tests (repr regression, threshold monotonicity, all-zero-prediction metrics,
+  threshold row count, `main()` return value). 5/5 passing.
+
+### Known issues
+- `test_build_metrics_fix.jl` still unexecuted (no Julia runtime).
+- No independent review; not deployable. See STATUS.md.
+
 ## 1.3.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
