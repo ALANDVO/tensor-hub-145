@@ -11,7 +11,9 @@ class LogisticRegression:
         self.weights = np.random.randn(n_features + 1)
     
     def __repr__(self):
-        return f"LogisticRegression(weights shape={self.weights.shape}, bias={self.bias:.4f})"
+        # weights[-1] is the intercept appended conceptually by add_intercept;
+        # there is no separate `bias` attribute on this model.
+        return f"LogisticRegression(weights shape={self.weights.shape}, intercept={self.weights[-1]:.4f})"
 
 def initialize_model(n_features: int):
     """Initialize model with random weights."""
@@ -88,7 +90,7 @@ def demo_threshold_tuning(model: LogisticRegression, X_test: np.ndarray, y_test:
             'f1_score': metrics['f1_score']
         })
     
-    print("\\n" + "=" * 30)
+    print("\n" + "=" * 30)
     print("Threshold tuning completed successfully!")
     
     # Find best threshold
@@ -132,10 +134,10 @@ def main():
     # Demo threshold tuning
     results = demo_threshold_tuning(model, X_test, y_test)
     
-    print("\\n" + "=" * 40)
+    print("\n" + "=" * 40)
     print("Demo completed successfully!")
     
-    print("\\nFeature acceptance criteria met:")
+    print("\nFeature acceptance criteria met:")
     print("✓ Interactive logistic regression demo that loads synthetic data")
     print("✓ Model training with random initialization")
     print("✓ Prediction on test data with configurable thresholds")

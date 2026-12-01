@@ -1,6 +1,6 @@
 # Tensor Hub - AI Engineering Platform — Alan Vo
 
-Current version: `1.3.0`.
+Current version: `1.4.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
@@ -14,12 +14,21 @@ This repository follows an incremental development approach, where each phase bu
 ## Current Status
 
 The latest completed work includes:
-- Bug Fix #434: Fixed ArgumentError in build_metrics during threshold tuning for logistic regression
+- Bug Fix #434: Fixed ArgumentError in build_metrics during threshold tuning for logistic regression (Julia, unverified — no Julia runtime here)
+- Demo repair: `demo_logreg.py` no longer crashes at startup, and `demo_logreg_test.py` now runs behavioral tests (5/5 passing)
+
+Run the demo and its tests with:
+
+```
+python3 demo_logreg.py
+python3 demo_logreg_test.py
+```
 
 ## Project Structure
 
 - `phases/`: Educational content organized by learning phases
-- `test_build_metrics_fix.jl`: Test demonstrating the fix for issue #434
+- `test_build_metrics_fix.jl`: Test demonstrating the fix for issue #434 (requires Julia)
+- `demo_logreg.py` / `demo_logreg_test.py`: Python logistic regression demo and its tests
 - `PLAN.md`: Project roadmap and current progress
 - `STATUS.md`: Current project status and completed work
 - `verify_fix.md`: Detailed verification of the bug fix
