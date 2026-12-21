@@ -9,8 +9,12 @@
       "acceptance": [
         "Run checks, fix failures, and implement the next planned feature"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "phases/02-ml-fundamentals/03-logic-regression/code/main.jl - build_metrics function with init=0 fix for empty collections"
+      ],
+      "tests": [
+        "test_build_metrics_fix.jl - Demonstrates bug fix for issue #434"
+      ]
     }
   ]
 }
